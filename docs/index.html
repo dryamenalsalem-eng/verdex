@@ -77,7 +77,7 @@ function show(code){
   const fl=[];
   if(u.flags.includes('water'))fl.push('💧 تابع تصريف المياه: فئة فيضان '+u.Flood_level+(u.Max24h!=null?'، ذروة 24 ساعة '+u.Max24h.toFixed(0)+' مم':''));
   if(u.flags.includes('deficit'))fl.push('🌧 تابع العجز المطري: مطر الموسم '+(u.Season_pct!=null?u.Season_pct.toFixed(0)+'% من المعتاد':'—')+'، رطوبة الجذور '+(SM[u.SM_root_level]||'—'));
-  if(u.flags.includes('frost')&&u.Tmin_min_agri!=null)fl.push('❄️ خطر صقيع في أبرد المواقع الزراعية: أدنى '+u.Tmin_min_agri.toFixed(1)+' °م');
+  if(u.flags.includes('frost')&&u.Tmin_min_agri!=null)fl.push('❄️ خطر صقيع في أبرد المواقع الزراعية: أدنى '+'<bdi dir="ltr">'+u.Tmin_min_agri.toFixed(1)+'</bdi>'+' °م');
   if(u.flags.includes('heat'))fl.push('🔥 حر شديد: أعلى '+u.Tmax_max_agri.toFixed(1)+' °م');
   $('out').innerHTML=
    '<div class="card"><h3>'+u.name_ar+(u.parent_ar?' – '+u.parent_ar:'')+'</h3>'+
